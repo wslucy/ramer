@@ -1,0 +1,28 @@
+# Only applies inside experiments_3090
+# Model weights and exported embeddings
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.h5
+*.hdf5
+*.npz
+*.npy
+# Raw protein/structure datasets
+*.pdb
+*.cif
+*.mmcif
+*.fasta
+*.fa
+*.fastq
+*.gz
+*.tar
+*.zip
+# Common caches, environments, and generated binaries
+__pycache__/
+*.pyc
+.cache/
+wandb/
+tensorboard/
+.events/
+# Do not ignore .csv, .jsonl, .md, .py, .sbatch, or small config files
