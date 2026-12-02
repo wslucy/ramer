@@ -1,5 +1,11 @@
-# Only applies inside experiments_3090
-# Model weights and exported embeddings
+# RTX3090 archive: code and scripts only; EXPERIMENTS.md is preserved.
+# Experimental outputs, metrics, raw datasets, logs, and checkpoints.
+*.csv
+*.tsv
+*.jsonl
+*.log
+*.out
+*.err
 *.pt
 *.pth
 *.ckpt
@@ -8,7 +14,6 @@
 *.hdf5
 *.npz
 *.npy
-# Raw protein/structure datasets
 *.pdb
 *.cif
 *.mmcif
@@ -18,11 +23,21 @@
 *.gz
 *.tar
 *.zip
-# Common caches, environments, and generated binaries
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.sqlite
+*.db
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.docx
 __pycache__/
 *.pyc
 .cache/
 wandb/
 tensorboard/
-.events/
-# Do not ignore .csv, .jsonl, .md, .py, .sbatch, or small config files
+slurm_logs/
+# Include training scripts, config.json, run.json, and RAMER/EXPERIMENTS.md.
