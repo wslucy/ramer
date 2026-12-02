@@ -26,37 +26,45 @@
 
 EC 检索若按 **PRICE-149 的 Top-1 / Max-sep 平均 hit rate** 选轮，六项 EC4 加权 F1 等权均值依次为：作者版 0.6416、原版 0.6341、MechPair **0.6494**、E1 0.6399、跨卡＋屏蔽 0.6365。该均值不等于将三数据集合并计算的 F1。
 
+## 文件上传规则（已按用户要求固定）
+
+**唯一保留的实验结果汇总文档：** `RAMER/EXPERIMENTS.md`。其中含实验说明、汇总表及原集群上的结果路径引用；这些路径指向集群内部，不保证在 GitHub 上可直接打开。
+
+**上传：** 源码 `*.py`，运行与提交脚本 `*.sh`、`*.sbatch`，必要的说明文档（如 README）、少量不含私密信息的运行配置（如 `config.json`、`run.json`）。
+
+**不上传：** 任何独立实验结果 CSV / JSONL、训练历史、评估表、日志、checkpoint、embedding、模型权重、原始训练集或 PDB。
+
 ## 建议保留的目录布局
 
 ```text
 experiments_3090/
 ├── README.md                       # 本索引
-├── .gitignore                      # 防止误传大文件
+├── .gitignore                      # 不上传数据、结果与日志
 ├── RAMER/
 │   ├── EXPERIMENTS.md              # 从 /gf3/home/tlj/RAMER 复制的原始实验总记录
-│   ├── train_model_multinode/      # 原版和跨卡训练的源码、sbatch、配置
+│   ├── train_model_multinode/      # 仅原版和跨卡训练源码、sbatch、配置
 │   ├── train_model_mechpair/       # MechPair 训练源码与配置
 │   ├── mask_ablation/              # 候选池/屏蔽消融脚本
-│   └── evaluation/                 # 评估脚本、CSV/JSONL 汇总
+│   └── evaluation/                 # 仅评估脚本；不上传独立结果表
 └── RAMER_E1/
     ├── train_E1_3090.py            # E1 训练入口及依赖模块
-    ├── runs/                       # 精选 config.json、training_history.jsonl
-    └── evaluation/                 # E1 评估汇总与结果表
+    ├── runs/                       # 仅必要配置，不上传训练历史
+    └── evaluation/                 # 仅评估源码
 ```
 
 **为什么保持 RAMER 与 RAMER_E1 并列？** 原始 `RAMER/EXPERIMENTS.md` 中已有 `../RAMER_E1/` 等相对路径引用。保留这种层级，复制对应文件后文档链接才有机会正常工作；缺少的模型权重与数据文件可改为文字说明，不必上传。
 
 ## 上传约定
 
-优先上传：`*.py`、`*.sh`、`*.sbatch`、`*.md`、`config.json`、`run.json`、`*.csv`、`*.jsonl`、少量必要日志。
+只上传：`*.py`、`*.sh`、`*.sbatch`、必要配置，以及总实验记录 `RAMER/EXPERIMENTS.md`。
 
-默认**不上传**：模型 checkpoint、原始序列/PDB、GearNet 特征、CLEAN100 HDF5、缓存以及大量 Slurm 输出。公开仓库在上传前须检查代码和配置是否包含访问令牌、内部服务器地址和其他不宜公开的信息。
+**不上传**：独立 `*.csv`、`*.jsonl` 结果、其他实验日志/历史、模型 checkpoint、原始序列/PDB、GearNet 特征、CLEAN100 HDF5、缓存及 Slurm 输出。公开仓库在上传前须检查代码和配置是否包含访问令牌、内部服务器地址和其他不宜公开的信息。
 
 ## 同步流程
 
 在有 GitHub 访问权限的 3090 集群登录节点（或有网络的本地电脑）：
 1. 单独 clone `wslucy/ramer`，**不要在已有的 /gf3/home/tlj/RAMER 上直接 git init**。
-2. 将原始文件按上述对应目录复制到 `experiments_3090`。
+2. 只将源代码、运行脚本、必要配置以及 `EXPERIMENTS.md` 按上述目录复制到 `experiments_3090`。
 3. 用 `git status --short` 和 `du -sh` 检查改动大小。
 4. 执行 `git add experiments_3090 && git commit -m 'Archive RTX3090 experiments' && git push origin main`。
 
